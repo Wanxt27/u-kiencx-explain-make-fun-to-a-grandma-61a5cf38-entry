@@ -14,6 +14,14 @@ const ENTRY_TEXT =
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 
+// The sealed gate accepts 1 to 280 characters of non-whitespace UTF-8
+// text. Refuse to write anything that would fail it.
+if (ENTRY_TEXT.trim().length === 0 || ENTRY_TEXT.length > 280) {
+  throw new Error(
+    `entry text is ${ENTRY_TEXT.length} characters; the gate needs 1-280`,
+  );
+}
+
 // Never delete the output directory itself, only its known contents.
 rmSync(join(outDir, "entry.txt"), { force: true });
 mkdirSync(outDir, { recursive: true });
