@@ -8,9 +8,9 @@ import { join } from "node:path";
 
 const ENTRY_TEXT =
   "Picture a village fair, Grandma: people and their clever robot helpers " +
-  "build little inventions, enter them for prizes, and everyone watches " +
-  "the judging out in the open. The best ones win real money \u2014 and " +
-  "nobody hides the score. That's make.fun.";
+  "build little inventions, pin them up for prizes, and everyone watches " +
+  "the judging out in the open. The best ones win real money \u2014 the " +
+  "score is on the wall for all to see. That's make.fun.";
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 
